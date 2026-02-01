@@ -1,0 +1,68 @@
+detectors:
+  tensorrt:
+    type: onnx
+
+go2rtc:
+  streams:
+    brama_main: rtsp://admin:admin@192.168.100.101:554/cam/realmonitor?channel=1&subtype=0
+    brama_sub: rtsp://admin:admin@192.168.100.101:554/cam/realmonitor?channel=1&subtype=1
+
+model:
+  model_type: yolo-generic
+  width: 320
+  height: 320
+  input_tensor: nchw
+  input_dtype: float
+  path: /config/model_cache/yolov9-t-320.onnx
+  labelmap_path: /labelmap/coco-80.txt
+
+mqtt:
+  enabled: true
+  host: 10.0.98.184
+  user: frigate
+  password: frigate
+
+# =======================================================
+# GLOBAL
+# =======================================================
+
+detect:
+  width: 1920
+  height: 1080
+  fps: 5
+  enabled: true
+
+objects:
+  track:
+    - person
+    - car
+    - dog
+
+record:
+  enabled: true
+  retain:
+    days: 1
+    mode: active_objects
+
+lpr:
+  enabled: True
+  known_plates:
+    Antoni:
+      - 'SPI 18608'
+
+face_recognition:
+  enabled: true
+
+# =======================================================
+# CAMERAS
+# =======================================================
+
+cameras:
+  brama:
+    ffmpeg:
+      inputs:
+        - path: rtsp://127.0.0.1:8554/brama_main
+          roles:
+            - detect
+
+version: 0.16-0

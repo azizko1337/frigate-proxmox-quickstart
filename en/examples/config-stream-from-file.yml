@@ -1,0 +1,55 @@
+detectors:
+  ov_0:
+    type: openvino
+    device: CPU
+
+model:
+  model_type: yolo-generic
+  width: 320
+  height: 320
+  input_tensor: nchw
+  input_dtype: float
+  path: /config/model_cache/yolov9-t-320.onnx
+  labelmap_path: /labelmap/coco-80.txt
+
+mqtt:
+  enabled: false
+
+# =======================================================
+# GLOBAL
+# =======================================================
+
+detect:
+  width: 1920
+  height: 1080
+  fps: 5
+  enabled: true
+
+objects:
+  track:
+    - person
+    - car
+    - bicycle
+    - dog
+    - cat
+    - bus
+    - backpack
+    - umbrella
+
+record:
+  enabled: true
+
+# =======================================================
+# CAMERAS
+# =======================================================
+
+cameras:
+  cam1:
+    ffmpeg:
+      inputs:
+        - path: /media/probes/cam1_2025-11-06_12-00-00.mp4 #należy pamiętać o podpięciu ścieżki w docker-compose.yml
+          input_args: -re -stream_loop -1 -fflags +genpts
+          roles:
+            - detect
+
+version: 0.16-0
